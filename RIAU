@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maju Jaya Bangunan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f3f4f6;color:#1f2937}
+header{position:sticky;top:0;z-index:9;background:#1f2937;color:#fff;padding:12px}
+.logo{font-size:22px;font-weight:900}.logo span{color:#f97316}
+#search{width:100%;padding:13px;border:0;border-radius:12px;margin-top:10px;font-size:16px}
+.banner{margin:12px;padding:22px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#ea580c,#1f2937)}
+.banner h1{margin:0 0 6px;font-size:26px}
+h2{margin:18px 12px 10px}
+.kats{display:flex;gap:8px;overflow-x:auto;padding:0 12px 6px}
+.kat{white-space:nowrap;border:0;padding:10px 14px;border-radius:99px;background:#fff;font-weight:700}
+.kat.aktif{background:#f97316;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 12px}
+.card{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px #0001}
+.foto{height:90px;border-radius:12px;background:#ffedd5;display:grid;place-items:center;font-size:52px}
+.nama{font-weight:900;margin:9px 0 3px}.merk{color:#6b7280;font-size:13px}
+.harga{color:#ea580c;font-weight:900;font-size:18px;margin-top:7px}
+.grosir{font-size:12px;color:#16a34a;font-weight:700}
+button{cursor:pointer}.beli{width:100%;margin-top:9px;padding:11px;border:0;border-radius:11px;background:#f97316;color:#fff;font-weight:900}
+.box{background:#fff;margin:12px;padding:16px;border-radius:16px}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #d1d5db;border-radius:10px;font-size:16px}
+.utama{width:100%;padding:13px;border:0;border-radius:12px;background:#1f2937;color:#fff;font-weight:900}
+#cartBtn{position:fixed;right:14px;bottom:82px;z-index:10;border:0;border-radius:99px;padding:14px 18px;background:#1f2937;color:#fff;font-weight:900;box-shadow:0 5px 15px #0005}
+#wa{position:fixed;right:14px;bottom:14px;z-index:10;width:56px;height:56px;border-radius:50%;background:#22c55e;color:#fff;display:grid;place-items:center;font-size:28px;text-decoration:none}
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#0009;padding:14px;overflow:auto}
+.isi{background:#fff;border-radius:18px;padding:18px;max-width:560px;margin:20px auto}
+.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
+.qty button{width:32px;height:32px;border:0;border-radius:8px;background:#ffedd5;font-weight:900}
+footer{background:#1f2937;color:#fff;text-align:center;padding:24px 12px 100px;margin-top:20px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
