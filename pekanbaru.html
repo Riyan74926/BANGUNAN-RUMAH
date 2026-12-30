@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEKANBARU BANGUNAN</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f3f4f6;color:#1f2937}
+header{position:sticky;top:0;z-index:9;background:#1f2937;color:#fff;padding:12px}
+.logo{font-size:21px;font-weight:900}.logo span{color:#f97316}
+#search{width:100%;padding:13px;border:0;border-radius:12px;margin-top:10px;font-size:16px}
+.banner{margin:12px;padding:22px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#ea580c,#1f2937)}
+h2{margin:18px 12px 10px}.kats{display:flex;gap:8px;overflow-x:auto;padding:0 12px}
+.kat{white-space:nowrap;border:0;padding:10px 14px;border-radius:99px;background:#fff;font-weight:700}
+.kat.aktif{background:#f97316;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 12px}
+.card{background:#fff;border-radius:16px;padding:12px}.foto{height:88px;border-radius:12px;background:#ffedd5;display:grid;place-items:center;font-size:50px}
+.nama{font-weight:900;margin:8px 0 2px}.merk{color:#6b7280;font-size:13px}
+.harga{color:#ea580c;font-weight:900;font-size:17px;margin-top:6px}.grosir{font-size:12px;color:#16a34a;font-weight:700}
+.beli{width:100%;margin-top:9px;padding:11px;border:0;border-radius:11px;background:#f97316;color:#fff;font-weight:900}
+.box{background:#fff;margin:12px;padding:16px;border-radius:16px}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #d1d5db;border-radius:10px;font-size:16px}
+.utama{width:100%;padding:13px;border:0;border-radius:12px;background:#1f2937;color:#fff;font-weight:900}
+#cartBtn{position:fixed;right:14px;bottom:84px;z-index:10;border:0;border-radius:99px;padding:14px 18px;background:#1f2937;color:#fff;font-weight:900}
+#wa{position:fixed;right:14px;bottom:14px;z-index:10;width:56px;height:56px;border-radius:50%;background:#22c55e;display:grid;place-items:center;font-size:27px;text-decoration:none}
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#0009;padding:14px;overflow:auto}
+.isi{background:#fff;border-radius:18px;padding:18px;max-width:560px;margin:20px auto}
+.item{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0}
+footer{background:#1f2937;color:#fff;text-align:center;padding:24px 12px 100px;margin-top:20px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header><div class="logo">🏗️ PEKANBARU <span>BANGUNAN</span></div>
+<input id="search" placeholder="🔍 Cari semen, besi, cat..." oninput="tampil()"></header>
+<div class="banner"><h1 style="margin:0">PROMO MATERIAL 🔥</h1><p>Harga grosir tukang dan proyek. Bisa antar sampai lokasi di Pekanbaru.</p></div>
+<h2>Kategori</h2><div class="kats" id="kats"></div>
+<h2>Produk</h2><div class="grid" id="grid"></div>
+<h2>🧮 Kalkulator Bahan</h2><div class="box">
+<select id="jenis"><option value="semen">Semen</option><option value="bata">Bata merah</option><option value="keramik">Keramik</option><option value="cat">Cat</option></select>
+<input id="luas" type="number" placeholder="Luas area m², contoh 20">
+<button class="utama" onclick="hitung()">Hitung</button><p id="hasil" style="font-weight:900;color:#ea580c"></p></div>
+<h2>🚚 Antar dan Bayar</h2><div class="box">
+<p>Ongkir 0-3 km Rp25.000, 3-10 km Rp50.000.</p><p>Bayar: transfer, QRIS, bayar di tempat.</p>
+<button class="utama" onclick="buka('admin')">🔐 Panel Admin</button></div>
+<footer><b>PEKANBARU BANGUNAN</b><br>Buka 07.00-17.00 setiap hari<br>WA 0838-7739-2304</footer>
+<button id="cartBtn" onclick="bukaKeranjang()">🛒 Keranjang (<span id="jml">0</span>)</button>
+<a id="wa" href="https://wa.me/6283877392304?text=Halo%20PEKANBARU%20BANGUNAN,%20saya%20mau%20tanya%20stok">💬</a>
+<div class="modal" id="detail"><div class="isi" id="detailIsi"></div></div>
+<div class="modal" id="keranjang"><div class="isi"><h2 style="margin:0">🛒 Keranjang</h2>
+<div id="cartList"></div><h3>Total <span id="total"></span></h3>
+<input id="namaPembeli" placeholder="Nama"><input id="alamat" placeholder="Alamat kirim">
+<select id="bayar"><option>Bayar di tempat</option><option>Transfer</option><option>QRIS</option></select>
+<button class="beli" onclick="checkout()">Checkout WhatsApp</button>
+<button class="utama" style="margin-top:8px" onclick="tutup('keranjang')">Tutup</button></div></div>
+<div class="modal" id="admin"><div class="isi"><h2 style="margin:0">Panel Admin</h2>
+<input id="aNama" placeholder="Nama produk"><input id="aMerk" placeholder="Merek">
+<input id="aHarga" type="number" placeholder="Harga"><select id="aKat"></select>
+<button class="beli" onclick="tambahProduk()">Tambah Produk</button>
+<button class="utama" style="margin-top:8px" onclick="tutup('admin')">Tutup</button></div></div>
+<script>
+const WA="6283877392304";
+let kategori=["Semua","Semen","Pasir","Batu Bata","Besi & Baja","Kayu","Triplek","Cat","Keramik & Granit","Pipa & Plumbing","Listrik","Atap & Genteng","Pintu & Jendela","Alat Tukang","Plafon PVC/Gypsum","Rooster","Lainnya"];
+let aktif="Semua",cart={};
+let produk=[
+["Semen 50kg","Tiga Roda","Semen",68000,65000,"sak",200,"🧱"],
+["Pasir Cor","Lokal","Pasir",280000,260000,"m3",50,"🏖️"],
+["Bata Merah","Lokal","Batu Bata",900,800,"pcs",10000,"🧱"],
+["Besi Beton 10mm","SNI","Besi & Baja",78000,74000,"batang",300,"🔩"],
+["Kayu Kaso 5x7","Meranti","Kayu",45000,42000,"batang",150,"🪵"],
+["Triplek 9mm","Sengon","Triplek",98000,93000,"lembar",120,"🪵"],
+["Cat Tembok 5kg","Dulux","Cat",145000,138000,"pail",80,"🎨"],
+["Keramik 40x40","Mulia","Keramik & Granit",62000,58000,"dus",200,"⬜"],
+["Pipa PVC 3 inch","Rucika","Pipa & Plumbing",85000,80000,"batang",90,"🛠️"],
+["Kabel NYM 2x1.5","Eterna","Listrik",420000,400000,"roll",40,"🔌"],
+["Genteng Metal Pasir","Sakura","Atap & Genteng",38000,35000,"lembar",500,"🏠"],
+["Pintu PVC","Onda","Pintu & Jendela",285000,270000,"pcs",25,"🚪"],
+["Palu Kambing","Tekiro","Alat Tukang",55000,50000,"pcs",60,"🔨"],
+["Plafon PVC 4m","Shunda","Plafon PVC/Gypsum",65000,60000,"lembar",180,"⬜"],
+["Gypsum 9mm","Jayaboard","Plafon PVC/Gypsum",72000,68000,"lembar",140,"⬜"],
+["Rooster Beton","Lokal","Rooster",12000,10000,"pcs",800,"🕳️"]
+].map(a=>({n:a[0],m:a[1],k:a[2],h:a[3],g:a[4],s:a[5],stok:a[6],i:a[7]}));
+const rp=x=>"Rp"+x.toLocaleString("id-ID");
+function buatKat(){kats.innerHTML=kategori.map(k=>`<button class="kat ${k==aktif?'aktif':''}" onclick="aktif='${k}';buatKat();tampil()">${k}</button>`).join("");
+aKat.innerHTML=kategori.slice(1).map(k=>`<option>${k}</option>`).join("")}
+function tampil(){let q=search.value.toLowerCase();
+grid.innerHTML=produk.map((p,i)=>({p,i})).filter(x=>(aktif=="Semua"||x.p.k==aktif)&&(x.p.n+x.p.m).toLowerCase().includes(q))
+.map(({p,i})=>`<div class="card"><div class="foto" onclick="detail(${i})">${p.i}</div>
+<div class="nama">${p.n}</div><div class="merk">${p.m} • Stok ${p.stok}</div>
+<div class="harga">${rp(p.h)}/${p.s}</div><div class="grosir">Grosir ${rp(p.g)}</div>
+<button class="beli" onclick="tambah(${i})">+ Keranjang</button></div>`).join("")||"Produk tidak ditemukan"}
+function detail(i){let p=produk[i];detailIsi.innerHTML=`<div class="foto" style="height:140px;font-size:75px">${p.i}</div>
+<h2>${p.n}</h2><p>${p.m} • ${p.k} • Stok ${p.stok} ${p.s}</p><div class="harga">${rp(p.h)}/${p.s}</div>
+<button class="beli" onclick="tambah(${i});tutup('detail')">+ Keranjang</button>
+<button class="utama" style="margin-top:8px" onclick="tutup('detail')">Tutup</button>`;buka("detail")}
+function tambah(i){cart[i]=(cart[i]||0)+1;jml.innerText=Object.values(cart).reduce((a,b)=>a+b,0);alert(produk[i].n+" masuk keranjang ✅")}
+function ubah(i,d){cart[i]+=d;if(cart[i]<1)delete cart[i];jml.innerText=Object.values(cart).reduce((a,b)=>a+b,0);bukaKeranjang()}
+function totalHarga(){return Object.entries(cart).reduce((a,[i,q])=>a+produk[i].h*q,0)}
+function bukaKeranjang(){cartList.innerHTML=Object.entries(cart).map(([i,q])=>`<div class="item"><div><b>${produk[i].n}</b><br>${rp(produk[i].h)} x ${q}</div>
+<div><button onclick="ubah(${i},-1)">-</button> ${q} <button onclick="ubah(${i},1)">+</button></div></div>`).join("")||"Keranjang kosong";
+total.innerText=rp(totalHarga());buka("keranjang")}
+function checkout(){if(!Object.keys(cart).length)return alert("Keranjang kosong");
+let t="Halo PEKANBARU BANGUNAN, saya mau pesan:%0A%0A";
+Object.entries(cart).forEach(([i,q])=>t+=`- ${produk[i].n} x${q} = ${rp(produk[i].h*q)}%0A`);
+t+=`%0ATotal: ${rp(totalHarga())}%0ANama: ${namaPembeli.value}%0AAlamat: ${alamat.value}%0ABayar: ${bayar.value}`;
+window.open("https://wa.me/"+WA+"?text="+t)}
+function hitung(){let L=+luas.value;if(!L)return alert("Isi luas dulu");
+let r={semen:Math.ceil(L*.2)+" sak semen",bata:Math.ceil(L*70)+" pcs bata",keramik:Math.ceil(L/1.44)+" dus keramik",cat:Math.ceil(L/10)+" pail cat"};
+hasil.innerText="Kebutuhan: "+r[jenis.value]}
+function tambahProduk(){if(!aNama.value||!aHarga.value)return alert("Isi nama dan harga");
+produk.unshift({n:aNama.value,m:aMerk.value||"-",k:aKat.value,h:+aHarga.value,g:+aHarga.value,s:"pcs",stok:10,i:"📦"});
+tampil();tutup("admin");alert("Produk ditambah ✅")}
+function buka(id){document.getElementById(id).style.display="block"}
+function tutup(id){document.getElementById(id).style.display="none"}
+buatKat();tampil();
+</script></body></html>
